@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────
+
+enum EstadoCivil {
+  SOLTERO
+  CASADO
+  DIVORCIADO
+  VIUDO
+  CONVIVIENTE
+}
+
+enum Expedido {
+  SANTA_CRUZ
+  LA_PAZ
+  COCHABAMBA
+  CHUQUISACA
+  ORURO
+  POTOSI
+  TARIJA
+  BENI
+  PANDO
+  EXTRANJERO
+}
+
+enum EstadoPropiedad {
+  AC
+  HI
+}
+
+// ─── RBAC ────────────────────────────────────────────────
+
+model Module {
+  id          String       @id @default(uuid())
+  name        String       @unique
+  description String?
+  icon        String?
+  activo      Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  permissions Permission[]
+}
+
+model Permission {
+  id              String           @id @default(uuid())
+  name            String           @unique
+  description     String?
+  moduleId        String
+  module          Module           @relation(fields: [moduleId], references: [id])
+  action          String
+  activo          Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  rolePermissions RolePermission[]
+}
+
+model Role {
+  id              String           @id @default(uuid())
+  name            String           @unique
+  description     String?
+  activo          Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  rolePermissions RolePermission[]
+  userRoles       UserRole[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id        String     @id @default(uuid())
+  nombres   String
+  email     String     @unique
+  password  String
+  activo    Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  userRoles UserRole[]
+}
+
+model UserRole {
+  userId    String
+  roleId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, roleId])
+}
+
+// ─── Dominio ─────────────────────────────────────────────
+
+model Persona {
+  id              String          @id @default(uuid())
+  nroDocumento    String          @unique
+  expedido        Expedido
+  nombres         String
+  apellidoPaterno String
+  apellidoMaterno String
+  email           String?
+  telefono        String?
+  estadoCivil     EstadoCivil
+  fechaNacimiento DateTime
+  direccion       String?
+  latitud         Float?
+  longitud        Float?
+  activo          Boolean         @default(true)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  propiedades     Propiedad[]
+}
+
+model Terreno {
+  id                String      @id @default(uuid())
+  nroInmueble       String
+  codCatastral      String?
+  distrito          String
+  uv                String?
+  mz                String?
+  nroLote           String
+  superficiePlano   Float?
+  superficieMensura Float?
+  latitud           Float?
+  longitud          Float?
+  activo            Boolean     @default(true)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  propiedades       Propiedad[]
+}
+
+model Propiedad {
+  id          String          @id @default(uuid())
+  terrenoId   String
+  personaId   String
+  terreno     Terreno         @relation(fields: [terrenoId], references: [id], onDelete: Restrict)
+  persona     Persona         @relation(fields: [personaId], references: [id], onDelete: Restrict)
+  fechaInicio DateTime
+  fechaFin    DateTime?
+  estado      EstadoPropiedad @default(AC)
+  activo      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([terrenoId])
+  @@index([personaId])
+  @@unique([terrenoId, personaId, fechaInicio])
+}
