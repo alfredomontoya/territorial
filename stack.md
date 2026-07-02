@@ -27,7 +27,7 @@
 | `sidebar-bg` | `primary-800` | `primary-950` | Sidebar |
 | `sidebar-text` | `text-white` | `text-slate-100` | Texto en sidebar |
 | `navbar-bg` | `white` | `slate-900` | Navbar |
-| `main-bg` | `slate-50` | `slate-950` | Fondo principal |
+| `main-bg` | `slate-50` | `slate-900` | Fondo principal |
 | `card-bg` | `white` | `slate-800` | Tarjetas |
 
 ### Modo oscuro
