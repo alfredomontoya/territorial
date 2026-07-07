@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useTerreno } from '../../hooks/useTerrenos';
 import { Button } from '../../components/ui/Button';
+import { MapView } from '../../components/map/MapView';
 
 export function TerrenoDetailPage() {
   const { id } = useParams();
@@ -48,16 +49,11 @@ export function TerrenoDetailPage() {
       </div>
 
       {terreno.latitud && terreno.longitud && (
-        <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-4">
-          <p className="text-sm text-slate-500 mb-2">Ubicación en Google Maps:</p>
-          <a
-            href={`https://www.google.com/maps?q=${terreno.latitud},${terreno.longitud}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary-600 hover:underline text-sm"
-          >
-            Ver en Google Maps →
-          </a>
+        <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-700">
+            <h3 className="font-semibold">Ubicación</h3>
+          </div>
+          <MapView latitud={terreno.latitud} longitud={terreno.longitud} />
         </div>
       )}
 
