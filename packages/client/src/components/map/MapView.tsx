@@ -1,6 +1,16 @@
-import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { icon } from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
-const containerStyle = { width: '100%', height: '350px' };
+const defaultIcon = icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
 
 interface MapViewProps {
   latitud: number;
@@ -9,23 +19,22 @@ interface MapViewProps {
 }
 
 export function MapView({ latitud, longitud, zoom = 16 }: MapViewProps) {
-  const { isLoaded } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '',
-  });
-
-  if (!isLoaded) {
-    return <div className="h-[350px] bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse" />;
-  }
-
   return (
-    <GoogleMap
-      mapContainerStyle={containerStyle}
-      center={{ lat: latitud, lng: longitud }}
+    <MapContainer
+      center={[latitud, longitud]}
       zoom={zoom}
-      options={{ disableDefaultUI: true, zoomControl: true, streetViewControl: true }}
+      className="w-full h-[350px] z-0"
+      zoomControl={true}
     >
-      <Marker position={{ lat: latitud, lng: longitud }} />
-    </GoogleMap>
+      <TileLayer
+        attribution='&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <Marker position={[latitud, longitud]} icon={defaultIcon}>
+        <Popup>
+          {latitud}, {longitud}
+        </Popup>
+      </Marker>
+    </MapContainer>
   );
 }
