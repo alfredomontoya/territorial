@@ -5,8 +5,9 @@
 - [ ] **MapPicker**: componente para seleccionar coordenadas arrastrando un marcador (usar `@react-google-maps/api`)
 - [ ] **MapView**: mapa de solo lectura centrado en una coordenada
 - [ ] **LandsMapView**: mapa con todos los terrenos como marcadores en la página de listado
+- [x] MapView — componente de solo lectura con Leaflet + OSM
+- [ ] MapPicker — seleccionar coordenadas arrastrando un marcador
 - [ ] Integrar MapPicker en formularios de creación/edición de Persona y Terreno
-- [ ] Integrar MapView en páginas de detalle de Persona y Terreno
 
 ## Fase 6 — Refinamiento
 

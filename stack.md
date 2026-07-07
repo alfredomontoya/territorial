@@ -11,7 +11,7 @@
 | CSS | Tailwind CSS v3 + `darkMode: 'class'` |
 | Estado servidor | TanStack React Query |
 | Router | React Router v7 |
-| Mapas | `@react-google-maps/api` |
+| Mapas | `leaflet` + `react-leaflet` (OpenStreetMap, sin API key) |
 | Validación | Zod (lado servidor y cliente) |
 | Formularios | React Hook Form + `@hookform/resolvers` |
 | HTTP Client | Axios |
